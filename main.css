@@ -13,3 +13,8 @@ body {
 
     background-color: #191919;
 }
+
+canvas {
+  display: block;
+  touch-action: none;
+}

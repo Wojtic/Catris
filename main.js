@@ -215,6 +215,14 @@ function keyPressed() {
 }
 
 function mouseClicked() {
+  handleInput(mouseX, mouseY);
+}
+
+function touchStarted() {
+  handleInput(mouseX, mouseY);
+}
+
+function handleInput(mouseX, mouseY) {
   if (mouseY > 540) {
     if ((mouseX - 300) ** 2 + (mouseY - 580) ** 2 < 900) {
       fallingPiece.input(UP_ARROW);

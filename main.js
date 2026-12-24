@@ -214,11 +214,20 @@ function keyPressed() {
   }
 }
 
+let lastActionTime = 0;
 function mouseClicked() {
+  if (millis() - lastActionTime < 200) {
+    return; // Ignore the click if it's too soon after the last action
+  }
+  lastActionTime = millis();
   handleInput(mouseX, mouseY);
 }
 
 function touchStarted() {
+  if (millis() - lastActionTime < 200) {
+    return; // Ignore the touch if it's too soon after the last action
+  }
+  lastActionTime = millis();
   handleInput(mouseX, mouseY);
 }
 
